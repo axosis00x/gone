@@ -33,6 +33,10 @@ func findBook(idParam string) int {
 func main() {
 	router := gin.Default()
 
+	router.GET("/", func(c *gin.Context) {
+		c.JSON(200, gin.H{"message": "welcome to book api"})
+	})
+
 	router.GET("/books", func(c *gin.Context) {
 		c.JSON(200, books)
 	})
